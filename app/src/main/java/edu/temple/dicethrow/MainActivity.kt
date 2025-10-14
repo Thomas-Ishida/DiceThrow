@@ -12,6 +12,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        supportFragmentManager.beginTransaction()
+            .add(R.id.fragmentContainerView, DieFragment.newInstance(20))
+            .commit()
 //        val fragment = DieFragment.newInstance()
         findViewById<Button>(R.id.rollDiceButton).setOnClickListener{
             (supportFragmentManager
